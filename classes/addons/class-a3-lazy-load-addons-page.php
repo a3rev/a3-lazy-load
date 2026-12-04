@@ -110,7 +110,7 @@ class Addons
 		$addons = get_transient( 'a3_lazyload_addons_data' );
 
 		if ( !$addons ) {
-			$addons_json = wp_remote_get( 'http://d2bdzxhogubfxe.cloudfront.net/lazyload-addons.json', array( 'user-agent' => 'a3 LazyLoad Addons Page' ) );
+			$addons_json = wp_remote_get( 'https://d2bdzxhogubfxe.cloudfront.net/lazyload-addons.json', array( 'user-agent' => 'a3 LazyLoad Addons Page' ) );
 			if ( ! is_wp_error( $addons_json ) ) {
 				$addons = json_decode( wp_remote_retrieve_body( $addons_json ), true );
 				if ( $addons ) {
