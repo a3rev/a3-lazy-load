@@ -204,6 +204,7 @@ Filter tags to add to class name of theme to exclude lazy load on images or vide
 
 = 2.8.1 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+* Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
 * Tweak - Tested for compatibility with WordPress 7.2
 
 = 2.8.0 - 2026/12/04 =
