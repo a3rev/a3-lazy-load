@@ -13,7 +13,7 @@ class Hook_Filter
 	}
 
 	public static function admin_sidebar_menu_css() {
-		wp_enqueue_style( 'a3rev-admin-lazy-load-sidebar-menu-style', A3_LAZY_LOAD_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-admin-lazy-load-sidebar-menu-style', A3_LAZY_LOAD_CSS_URL . '/admin_sidebar_menu.css', array(), A3_LAZY_VERSION );
 	}
 
 	public static function plugin_extension_box( $boxes = array() ) {
