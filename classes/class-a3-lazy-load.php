@@ -434,7 +434,11 @@ class LazyLoad
 						$replaceHTML
 					);
 				} elseif ( preg_match( "/\\s+src=['\"]/is", $replaceHTML ) ) {
-					$replaceHTML = preg_replace( '/\\s+src=(["\'])(.*?)\1/is', ' src="' . $this->_placeholder_url . '"', $replaceHTML );
+					$replaceHTML = preg_replace(
+						'/<img\\b((?:(?:"[^"]*")|(?:\'[^\']*\')|[^"\'<>])*)\\s+src=(["\'])(.*?)\2/is',
+						'<img$1 src="' . $this->_placeholder_url . '"',
+						$replaceHTML
+					);
 				}
 
 				$replaceHTML = preg_replace(
@@ -654,8 +658,8 @@ class LazyLoad
 					);
 				} elseif ( preg_match( "/\sposter=['\"]/is", $replaceHTML ) ) {
 					$replaceHTML = preg_replace(
-						'/\sposter=(["\'])(.*?)\1/is',
-						' poster="' . $this->_placeholder_url . '"',
+						'/<video\b((?:(?:"[^"]*")|(?:\'[^\']*\')|[^"\'<>])*)\s+poster=(["\'])(.*?)\2/is',
+						'<video$1 poster="' . $this->_placeholder_url . '"',
 						$replaceHTML
 					);
 				} else {
